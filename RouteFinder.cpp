@@ -112,15 +112,15 @@ bool DistanceHeap::isEmpty() const
 // ===========================================================================
 //                              RouteFinder
 // ===========================================================================
-RouteFinder::RouteFinder(SpaceGraph* airspace)
+RouteFinder::RouteFinder(SpaceGraph *airspace)
 {
     graph = airspace;
 }
 
 // Dijkstra with a custom min-heap, adjacency matrix weight lookup and full
 // parent-pointer tracing.
-Route RouteFinder::findFastestRoute(const string& sourceSector,
-                                    const string& destinationRunway)
+Route RouteFinder::findFastestRoute(const string &sourceSector,
+                                    const string &destinationRunway)
 {
     Route route;
     route.sectors = 0;
@@ -143,9 +143,9 @@ Route RouteFinder::findFastestRoute(const string& sourceSector,
     }
 
     int total = graph->getSectorCount();
-    int* distance = new int[total];
-    int* parent = new int[total];
-    bool* settled = new bool[total];
+    int *distance = new int[total];
+    int *parent = new int[total];
+    bool *settled = new bool[total];
     for (int i = 0; i < total; i++)
     {
         distance[i] = INFINITE_TICKS;
@@ -163,7 +163,7 @@ Route RouteFinder::findFastestRoute(const string& sourceSector,
         int sector = entry.sector;
         if (sector < 0 || settled[sector])
         {
-            continue;                 // stale heap entry, skip it
+            continue; // stale heap entry, skip it
         }
         settled[sector] = true;
         if (sector == target)
@@ -171,10 +171,10 @@ Route RouteFinder::findFastestRoute(const string& sourceSector,
             break;
         }
 
-        AdjNode* walk = graph->getNeighbours(sector);
+        AdjNode *walk = graph->getNeighbours(sector);
         while (walk != 0)
         {
-            int weight = graph->getWeight(sector, walk->to);   // matrix lookup
+            int weight = graph->getWeight(sector, walk->to); // matrix lookup
             if (weight > 0 && !settled[walk->to] &&
                 distance[sector] + weight < distance[walk->to])
             {
@@ -189,7 +189,7 @@ Route RouteFinder::findFastestRoute(const string& sourceSector,
     if (distance[target] < INFINITE_TICKS)
     {
         // Trace the parent pointers back from the destination.
-        int* reverse = new int[total];
+        int *reverse = new int[total];
         int length = 0;
         int walk = target;
         while (walk != -1)
@@ -216,7 +216,7 @@ Route RouteFinder::findFastestRoute(const string& sourceSector,
 }
 
 // Print the full sector sequence and the total travel time.
-void RouteFinder::printRoute(const Route& route) const
+void RouteFinder::printRoute(const Route &route) const
 {
     if (!route.found)
     {
@@ -238,7 +238,7 @@ void RouteFinder::printRoute(const Route& route) const
          << route.totalCost << " tick(s)" << endl;
 }
 
-void RouteFinder::releaseRoute(Route& route)
+void RouteFinder::releaseRoute(Route &route)
 {
     delete[] route.sectors;
     route.sectors = 0;
